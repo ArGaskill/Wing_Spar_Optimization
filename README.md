@@ -1,6 +1,6 @@
 # EMA 442 Wing Spar Optimization
 
-Python sizing and optimization framework for a hollow rectangular basswood wing spar inside a Eppler E216 wing. Uses `scipy.optimize.minimize` (`SLSQP`) to minimize spar weight subject to biaxial bending, transverse and torsional shear, local plate buckling, and tip deflection constraints.
+Python sizing and optimization framework for a hollow rectangular basswood spar inside a Eppler E216 wing. Uses `scipy.optimize.minimize` (`SLSQP`) to minimize spar weight subject to biaxial bending, transverse and torsional shear, local plate buckling, and tip deflection constraints.
 
 ## File Structure
 
