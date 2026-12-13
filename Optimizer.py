@@ -2,7 +2,9 @@ from scipy.optimize import minimize
 from Constants import props
 from Section_props import calc_section
 from Evaluate import evaluate
-from Dummy_cases import get_dummy_loads
+from Load_cases import get_dummy_loads
+import matplotlib.pyplot as plt
+import matplotlib.patches as patches
 
 # x = [b_o, h_o, t_f, t_w]
 x0 = [1.5, 4.0, 0.25, 0.15]
@@ -46,6 +48,26 @@ def ineq_constraints(x):
 constraints = {"type": "ineq", "fun": ineq_constraints}
 result = minimize(objective, x0, method="SLSQP", bounds=bounds, constraints=constraints)
 
+def plot_cross_section(b_o, h_o, t_f, t_w):
+    b_i = max(0.0, b_o - 2 * t_w)
+    h_i = max(0.0, h_o - 2 * t_f)
+
+    fig, ax = plt.subplots()
+
+    # Outer rectangle
+    ax.add_patch(patches.Rectangle((-b_o/2, -h_o/2), b_o, h_o, facecolor="red", edgecolor="black"))
+
+    # Inner cutout (if hollow)
+    if b_i > 0 and h_i > 0:
+        ax.add_patch(patches.Rectangle((-b_i/2, -h_i/2), b_i, h_i, facecolor="white", edgecolor="black"))
+
+    ax.set_aspect("equal")
+    ax.autoscale()
+    ax.set_xlabel("Width [in]")
+    ax.set_ylabel("Height [in]")
+    ax.set_title("Spar Cross-Section")
+    plt.show()
+
 print("Success:", result.success, "|", result.message)
 if result.success:
     b_o, h_o, t_f, t_w = result.x
@@ -56,3 +78,5 @@ if result.success:
     print(f"Weight = {calcs['weight']:.4f} lb | Liftoff Deflection = {res['Liftoff']['delta']:.4f} in")
     for name, case in res.items():
         print(f"  {name:14s}: SF_min = {case['SF_min']:.3f} ({case['SF_min_name']})")
+
+    plot_cross_section(b_o, h_o, t_f, t_w)

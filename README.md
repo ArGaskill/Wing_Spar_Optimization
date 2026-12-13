@@ -7,7 +7,7 @@ Python sizing and optimization framework for a hollow rectangular basswood spar 
 * `Constants.py` — Material properties (basswood), geometric envelope bounds, and design limits.
 * `Section_props.py` — Cross-sectional area, weight, moments of inertia ($I_x, I_y$), first moments of area ($Q_{\max,x}, Q_{\max,y}$), and enclosed area ($A_m$).
 * `Evaluate.py` — Stress, local buckling, Factor of Safety, and tip deflection calculations across all load cases.
-* `Dummy_cases.py` — Placeholder load cases (Liftoff, Hard Landing, Rolling, Pitching) for testing prior to final hand-calc inputs.
+* `Load_cases.py` — Load cases (Liftoff, Hard Landing, Rolling, Pitching) from the hand calculated values.
 * `Optimize.py` — `SLSQP` optimization driver that sizes outer dimensions ($b_o, h_o$) and wall thicknesses ($t_f, t_w$).
 
 ## Usage

@@ -1,5 +1,6 @@
 from Constants import props
 from Section_props import calc_section
+from scipy.integrate import quad
 import math
 
 def evaluate(b_o, h_o, t, loads, properties = props):
@@ -93,8 +94,12 @@ def evaluate(b_o, h_o, t, loads, properties = props):
 
         L = properties["L"]
 
-        if w == None:
+        if w is None:
             delta = None
+
+        elif callable(w):
+            K_def, _ = quad(lambda z: w(z) * (z ** 2 * (3 * L - z) / 6), 0, L)
+            delta = K_def / (E * I_x)
 
         else:
             delta = (w*L**4)/(8*E*I_x)
