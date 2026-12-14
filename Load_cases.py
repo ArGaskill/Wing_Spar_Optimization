@@ -4,11 +4,11 @@ def get_dummy_loads():
     loads = {}
 
     #Liftoff
-    V_lx = 8.54
-    V_ly = 23.72 #liftoff shear [lbf]
-    M_lx = 729.07 #liftoff root moment [lbf*in]
-    M_ly = 83.86
-    T_l = 5.58  #liftoff root torsion [lbf*in]
+    V_lx = 9.06
+    V_ly = 25.22 #liftoff shear [lbf]
+    M_lx = 780.9935 #liftoff root moment [lbf*in]
+    M_ly = 99.4971
+    T_l = 8.505 #liftoff root torsion [lbf*in]
     w_l = 0.4582  #distributed load [lbf/in]
     loads["Liftoff"] = [V_lx, V_ly, M_lx, M_ly, T_l, w_l]
 
