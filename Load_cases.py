@@ -14,11 +14,11 @@ def get_dummy_loads():
 
     #Hard Landing
     V_hlx = 3.125
-    V_hly = 4.56
-    M_hlx = 111.84
+    V_hly = 22.94
+    M_hlx = 713.96
     M_hly = 93.75
-    T_hl = 11.16
-    w_hl = None
+    T_hl = 17.01
+    w_hl = 0.4582
     loads["Hard Landing"] = [V_hlx, V_hly, M_hlx, M_hly, T_hl, w_hl]
 
     #Rolling

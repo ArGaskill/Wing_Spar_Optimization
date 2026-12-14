@@ -59,10 +59,10 @@ def evaluate(b_o, h_o, t, loads, properties = props):
         b_i = calcs["b_i"]
         h_i = calcs["h_i"]
 
-        if h_i == 0 or b_i ==0:
-            sig_cr_flange = float("inf")
-            tau_cr_web = float("inf")
-            sig_cr_web = float("inf")
+        if h_i <= 0 or b_i <=0:
+            sig_cr_flange = 1e9
+            tau_cr_web = 1e9
+            sig_cr_web = 1e9
 
         else:
             #Hollow beam case for buckling stresses

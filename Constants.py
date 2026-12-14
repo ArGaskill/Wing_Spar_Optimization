@@ -29,7 +29,7 @@ props = {
 
     "delta_max": 4.0, #max tip deflection [in]
     "W_spar_max": 2.44, #max spar weight [lb]
-    "SF_target": 1.5, #target factor of safety
+    "SF_target": 1.5    , #target factor of safety
 
 ########################################################################################################################
 # Reference Constants
