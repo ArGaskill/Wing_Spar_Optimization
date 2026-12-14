@@ -23,19 +23,19 @@ def get_dummy_loads():
 
     #Rolling
     V_rx = 1.84
-    V_ry = 12.26
-    M_rx = 969.55
-    M_ry = 12.44
-    T_r = 5.13
+    V_ry = 13.59
+    M_rx = 451.7
+    M_ry = 6.68
+    T_r = .49
     w_r = .21616
     loads["Rolling"] = [V_rx, V_ry, M_rx, M_ry, T_r, w_r]
 
     #Pitching
     V_px = 1.84
-    V_py = 14.53
-    M_px = 879.56
-    M_py = 4.74
-    T_p = 269.38
+    V_py = 11.31
+    M_px = 345.2
+    M_py = 6.04
+    T_p = 132.5
     w_P = .21616
     loads["Pitching"] = [V_px, V_py, M_px, M_py, T_p, w_P]
 
